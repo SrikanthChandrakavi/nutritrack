@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import styles from './Dashboard.module.css'; // Reusing dashboard styles for consistency
 import { ChefHat, Leaf, Flame, Heart } from 'lucide-react';
 import Toast from '../components/Toast/Toast';
+import { API_BASE_URL } from '../config';
 
 const Meals = () => {
     const { user } = useAuth();
@@ -23,7 +24,7 @@ const Meals = () => {
         if (user && user.id) {
             setLoading(true);
             const dateStr = selectedDate.toISOString().split('T')[0];
-            fetch(`http://localhost:8080/api/nutrition/recommendations/${user.id}?date=${dateStr}`)
+            fetch(`${API_BASE_URL}/api/nutrition/recommendations/${user.id}?date=${dateStr}`)
                 .then(res => res.json())
                 .then(data => {
                     setRecommendations(data);
@@ -62,7 +63,7 @@ const Meals = () => {
             }
         };
 
-        fetch('http://localhost:8080/api/nutrition/log', {
+        fetch(`${API_BASE_URL}/api/nutrition/log`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(logEntry)

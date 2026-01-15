@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import styles from './Hero.module.css';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { API_BASE_URL } from '../../config';
 
 const Hero = () => {
     const navigate = useNavigate();
@@ -13,19 +14,19 @@ const Hero = () => {
     useEffect(() => {
         if (user && user.id) {
             // Fetch Daily Summary
-            fetch(`http://localhost:8080/api/nutrition/daily/${user.id}`)
+            fetch(`${API_BASE_URL}/api/nutrition/daily/${user.id}`)
                 .then(res => res.json())
                 .then(data => setDaily(data))
                 .catch(err => console.error("Failed to fetch daily summary", err));
 
             // Fetch Burned Calories (User Profile)
-            fetch(`http://localhost:8080/api/users/${user.id}`)
+            fetch(`${API_BASE_URL}/api/users/${user.id}`)
                 .then(res => res.json())
                 .then(data => setBurnedCalories(data.burnedCalories || 0))
                 .catch(err => console.error("Failed to fetch user stats", err));
 
             // Fetch Recommendations
-            fetch(`http://localhost:8080/api/nutrition/recommendations/${user.id}`)
+            fetch(`${API_BASE_URL}/api/nutrition/recommendations/${user.id}`)
                 .then(res => res.json())
                 .then(data => setRecommendations(data.slice(0, 3))) // Top 3
                 .catch(err => console.error("Failed to fetch recommendations", err));

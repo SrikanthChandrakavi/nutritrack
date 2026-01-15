@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import styles from './Nutrition.module.css';
+import { API_BASE_URL } from '../config';
 import { PieChart, Pie, Cell, ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import { Utensils, TrendingUp, PieChart as PieIcon } from 'lucide-react';
 
@@ -16,7 +17,7 @@ const Nutrition = () => {
     useEffect(() => {
         if (user && user.id) {
             setLoading(true);
-            fetch(`http://localhost:8080/api/nutrition/logs/${user.id}`)
+            fetch(`${API_BASE_URL}/api/nutrition/logs/${user.id}`)
                 .then(res => res.json())
                 .then(data => {
                     // Sort by newest first

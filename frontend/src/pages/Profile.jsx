@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import styles from './Auth.module.css';
+import { API_BASE_URL } from '../config';
 
 const Profile = () => {
     const { user, updateUser } = useAuth();
@@ -26,8 +27,7 @@ const Profile = () => {
                 activityLevel: user.activityLevel || 'SEDENTARY',
                 fitnessGoal: user.fitnessGoal || 'MAINTENANCE',
                 dietPreference: user.dietPreference || 'NORMAL',
-                fitnessGoal: user.fitnessGoal || 'MAINTENANCE',
-                dietPreference: user.dietPreference || 'NORMAL',
+
                 healthCondition: user.healthCondition || 'NONE',
                 profilePicture: user.profilePicture || ''
             });
@@ -43,7 +43,7 @@ const Profile = () => {
 
         try {
             setStatus('Uploading image...');
-            const res = await fetch('http://localhost:8080/api/upload', {
+            const res = await fetch(`${API_BASE_URL}/api/upload`, {
                 method: 'POST',
                 body: uploadData
             });
@@ -75,8 +75,7 @@ const Profile = () => {
             activityLevel: formData.activityLevel,
             fitnessGoal: formData.fitnessGoal,
             dietPreference: formData.dietPreference,
-            fitnessGoal: formData.fitnessGoal,
-            dietPreference: formData.dietPreference,
+
             healthCondition: formData.healthCondition,
             profilePicture: formData.profilePicture
         };

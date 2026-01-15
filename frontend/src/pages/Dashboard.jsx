@@ -3,6 +3,7 @@ import { Plus, Zap, Flame, Droplet, Activity } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import styles from './Dashboard.module.css';
 import StepTracker from '../components/StepTracker/StepTracker';
+import { API_BASE_URL } from '../config';
 
 const Dashboard = () => {
     const { user } = useAuth();
@@ -13,7 +14,7 @@ const Dashboard = () => {
     useEffect(() => {
         if (user && user.id) {
             // Fetch Daily Summary
-            fetch(`http://localhost:8080/api/nutrition/daily/${user.id}`)
+            fetch(`${API_BASE_URL}/api/nutrition/daily/${user.id}`)
                 .then(res => res.json())
                 .then(data => setDaily(data))
                 .catch(err => console.error("Failed to fetch daily summary", err));

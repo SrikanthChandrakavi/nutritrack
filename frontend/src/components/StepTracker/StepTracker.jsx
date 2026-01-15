@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { Activity, Flame } from 'lucide-react';
+import { API_BASE_URL } from '../../config';
 
 const StepTracker = ({ onBurnedUpdate }) => {
     const { user } = useAuth();
@@ -12,7 +13,7 @@ const StepTracker = ({ onBurnedUpdate }) => {
     useEffect(() => {
         if (user && user.id) {
             // Fetch fresh data from backend on mount
-            fetch(`http://localhost:8080/api/users/${user.id}`)
+            fetch(`${API_BASE_URL}/api/users/${user.id}`)
                 .then(res => res.json())
                 .then(data => {
                     const freshSteps = data.dailySteps || 0;
@@ -97,7 +98,7 @@ const StepTracker = ({ onBurnedUpdate }) => {
         if (currentSteps - lastSyncSteps.current >= 10 || (Date.now() - lastSyncTime.current > 10000 && currentSteps > lastSyncSteps.current)) {
             if (user && user.id) {
                 try {
-                    const res = await fetch(`http://localhost:8080/api/users/${user.id}/steps?steps=${currentSteps}&calories=${burned}`, {
+                    const res = await fetch(`${API_BASE_URL}/api/users/${user.id}/steps?steps=${currentSteps}&calories=${burned}`, {
                         method: 'PUT'
                     });
                     if (!res.ok) throw new Error("Status: " + res.status);

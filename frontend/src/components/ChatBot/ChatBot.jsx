@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { MessageCircle, X, Send, Bot } from 'lucide-react';
+import { API_BASE_URL } from '../../config';
 
 const ChatBot = () => {
     const { user } = useAuth();
@@ -34,7 +35,7 @@ const ChatBot = () => {
         ).join('\n');
 
         try {
-            const res = await fetch('http://localhost:8080/api/ai/chat', {
+            const res = await fetch(`${API_BASE_URL}/api/ai/chat`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
