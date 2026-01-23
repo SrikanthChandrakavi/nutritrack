@@ -16,4 +16,5 @@ public class FoodRecommendation {
     private String imageEmoji;
     private String description;
     private String mealType;
+    private String imageUrl;
 }

@@ -21,12 +21,12 @@ const Dashboard = () => {
         }
     }, [user]);
 
-    // Use user goals or defaults if not set.
+    // Use user goals or defaults (0 if not set)
     const goals = {
-        calories: user?.targetCalories || 2000,
-        protein: user?.targetProtein || 150,
-        carbs: user?.targetCarbs || 250,
-        fat: user?.targetFat || 70
+        calories: user?.targetCalories || 0,
+        protein: user?.targetProtein || 0,
+        carbs: user?.targetCarbs || 0,
+        fat: user?.targetFat || 0
     };
 
     return (
@@ -44,26 +44,70 @@ const Dashboard = () => {
                 {/* Stats Grid */}
                 <div className={styles.statsGrid}>
                     <div className={styles.statCard}>
-                        <div className={styles.statTitle}><Flame size={16} /> Net Calories</div>
+                        <div className={styles.statTitle}><Flame size={16} color="#ef4444" /> Net Calories</div>
                         <div className={styles.statValue}>
                             {daily.calories - burnedCalories}
                         </div>
-                        <div className={styles.statTarget}>of {goals.calories} kcal goal</div>
+                        <div className={styles.statTarget}>
+                            {goals.calories > 0 ? (
+                                (daily.calories - burnedCalories) >= goals.calories ?
+                                    <span style={{ color: '#ef4444', fontWeight: 'bold' }}>Sufficient Intake Reached</span> :
+                                    `of ${goals.calories} kcal goal`
+                            ) : (
+                                <span style={{ color: '#94A3B8', fontSize: '12px' }}>Set goal in profile</span>
+                            )}
+                        </div>
+                        <div className={styles.progressBar}>
+                            <div className={styles.progressFill} style={{ width: `${goals.calories > 0 ? Math.min(((daily.calories - burnedCalories) / goals.calories) * 100, 100) : 0}%`, background: '#ef4444' }}></div>
+                        </div>
                     </div>
                     <div className={styles.statCard}>
-                        <div className={styles.statTitle}><Zap size={16} /> Protein</div>
-                        <div className={styles.statValue} style={{ color: '#00C896' }}>{daily.protein}g</div>
-                        <div className={styles.statTarget}>of {goals.protein}g goal</div>
+                        <div className={styles.statTitle}><Zap size={16} color="#10b981" /> Protein</div>
+                        <div className={styles.statValue} style={{ color: '#10b981' }}>{daily.protein}g</div>
+                        <div className={styles.statTarget}>
+                            {goals.protein > 0 ? (
+                                daily.protein >= goals.protein ?
+                                    <span style={{ color: '#10b981', fontWeight: 'bold' }}>Goal Reached!</span> :
+                                    `of ${goals.protein}g goal`
+                            ) : (
+                                <span style={{ color: '#94A3B8', fontSize: '12px' }}>Set goal in profile</span>
+                            )}
+                        </div>
+                        <div className={styles.progressBar}>
+                            <div className={styles.progressFill} style={{ width: `${goals.protein > 0 ? Math.min((daily.protein / goals.protein) * 100, 100) : 0}%`, background: '#10b981' }}></div>
+                        </div>
                     </div>
                     <div className={styles.statCard}>
-                        <div className={styles.statTitle}><Droplet size={16} /> Carbs</div>
-                        <div className={styles.statValue} style={{ color: '#3B82F6' }}>{daily.carbs}g</div>
-                        <div className={styles.statTarget}>of {goals.carbs}g goal</div>
+                        <div className={styles.statTitle}><Droplet size={16} color="#3b82f6" /> Carbs</div>
+                        <div className={styles.statValue} style={{ color: '#3b82f6' }}>{daily.carbs}g</div>
+                        <div className={styles.statTarget}>
+                            {goals.carbs > 0 ? (
+                                daily.carbs >= goals.carbs ?
+                                    <span style={{ color: '#3b82f6', fontWeight: 'bold' }}>Goal Reached!</span> :
+                                    `of ${goals.carbs}g goal`
+                            ) : (
+                                <span style={{ color: '#94A3B8', fontSize: '12px' }}>Set goal in profile</span>
+                            )}
+                        </div>
+                        <div className={styles.progressBar}>
+                            <div className={styles.progressFill} style={{ width: `${goals.carbs > 0 ? Math.min((daily.carbs / goals.carbs) * 100, 100) : 0}%`, background: '#3b82f6' }}></div>
+                        </div>
                     </div>
                     <div className={styles.statCard}>
-                        <div className={styles.statTitle}><Activity size={16} /> Fat</div>
-                        <div className={styles.statValue} style={{ color: '#F59E0B' }}>{daily.fat}g</div>
-                        <div className={styles.statTarget}>of {goals.fat}g goal</div>
+                        <div className={styles.statTitle}><Activity size={16} color="#f59e0b" /> Fat</div>
+                        <div className={styles.statValue} style={{ color: '#f59e0b' }}>{daily.fat}g</div>
+                        <div className={styles.statTarget}>
+                            {goals.fat > 0 ? (
+                                daily.fat >= goals.fat ?
+                                    <span style={{ color: '#f59e0b', fontWeight: 'bold' }}>Goal Reached!</span> :
+                                    `of ${goals.fat}g goal`
+                            ) : (
+                                <span style={{ color: '#94A3B8', fontSize: '12px' }}>Set goal in profile</span>
+                            )}
+                        </div>
+                        <div className={styles.progressBar}>
+                            <div className={styles.progressFill} style={{ width: `${goals.fat > 0 ? Math.min((daily.fat / goals.fat) * 100, 100) : 0}%`, background: '#f59e0b' }}></div>
+                        </div>
                     </div>
                 </div>
 

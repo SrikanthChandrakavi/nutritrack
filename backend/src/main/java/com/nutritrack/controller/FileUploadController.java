@@ -38,8 +38,8 @@ public class FileUploadController {
             // Save file
             Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
 
-            // Return URL (Assuming application runs on localhost:8080)
-            String fileUrl = "http://localhost:8080/uploads/" + fileName;
+            // Return Relative URL (Frontend proxy will handle the port)
+            String fileUrl = "/uploads/" + fileName;
 
             return ResponseEntity.ok(new UploadResponse(fileUrl));
 

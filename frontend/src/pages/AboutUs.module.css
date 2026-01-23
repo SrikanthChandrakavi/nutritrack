@@ -1,0 +1,146 @@
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    color: #1f2937;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+    border-radius: 0 0 32px 32px;
+    margin-bottom: 64px;
+}
+
+.title {
+    font-size: 48px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    font-size: 20px;
+    color: #6b7280;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.section {
+    padding: 64px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.sectionReverse {
+    direction: rtl;
+    /* Crude way to swap, cleaner to use flex/grid order */
+}
+
+/* Better sway to swap visually but keep DOM order */
+.sectionAlternate {
+    padding: 64px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.sectionAlternate .content {
+    order: 2;
+}
+
+.sectionAlternate .imagePlaceholder {
+    order: 1;
+}
+
+
+.content {
+    direction: ltr;
+    /* Reset direction if using rtl trick */
+}
+
+.heading {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #111827;
+}
+
+.text {
+    font-size: 18px;
+    color: #4b5563;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.imagePlaceholder {
+    background-color: #e5e7eb;
+    border-radius: 24px;
+    height: 400px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-weight: 600;
+}
+
+.valuesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    margin-top: 48px;
+}
+
+.valueCard {
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f3f4f6;
+    transition: transform 0.2s;
+}
+
+.valueCard:hover {
+    transform: translateY(-4px);
+}
+
+.valueTitle {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #3b82f6;
+}
+
+.valueDesc {
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+
+    .section,
+    .sectionAlternate {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .sectionAlternate .content {
+        order: 1;
+    }
+
+    .sectionAlternate .imagePlaceholder {
+        order: 2;
+    }
+
+    .title {
+        font-size: 36px;
+    }
+}
